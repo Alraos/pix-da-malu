@@ -15,12 +15,13 @@
     button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .5rem; border: 0; background: #602b29; color: white; cursor: pointer; }
     button:focus-visible, input:focus-visible { outline: 3px solid #9b4436; outline-offset: 3px; }
     #status { min-height: 1.5em; margin: .4rem 0 .75rem; }
-    img { display: block; width: 100%; height: auto; }
+    img { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
   </style>
 </head>
 <body>
   <main>
     <h1>Pix da Malu</h1>
+    <img src="cartaz_pix_impressao_3d.png" width="900" height="1450" alt="Ajude meu projeto de impressão 3D. Sua doação ajudará na compra da impressora 3D e dos materiais de produção das peças. Quando estiver produzindo, me comprometo doar 1 peça impressa em 3D por mês. QR Code para doar via Pix.">
     <label for="chave">Chave Pix</label>
     <input id="chave" type="text" value="malu.carvalhobastos@gmail.com" readonly>
     <button id="copiar" type="button" hidden>
@@ -31,7 +32,6 @@
       Copiar chave Pix
     </button>
     <p id="status" role="status"></p>
-    <img src="cartaz_pix_impressao_3d.png" width="900" height="1450" alt="Ajude meu projeto de impressão 3D. Sua doação ajudará na compra da impressora 3D e dos materiais de produção das peças. Quando estiver produzindo, me comprometo doar 1 peça impressa em 3D por mês. QR Code para doar via Pix.">
   </main>
   <style>[hidden] { display: none; }</style>
   <script>
