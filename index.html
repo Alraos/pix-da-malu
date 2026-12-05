@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pix da Malu</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff7ed; color: #602b29; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 34rem; margin: auto; padding: 1.25rem; }
+    h1 { margin: 0 0 .75rem; font-size: 1.75rem; }
+    label { display: block; margin-bottom: .25rem; font-weight: 600; }
+    input, button { font: inherit; border-radius: .5rem; padding: .65rem .75rem; }
+    input { width: 100%; border: 1px solid #ac7564; color: inherit; background: white; }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .5rem; border: 0; background: #602b29; color: white; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #9b4436; outline-offset: 3px; }
+    #status { min-height: 1.5em; margin: .4rem 0 .75rem; }
+    img { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pix da Malu</h1>
+    <label for="chave">Chave Pix</label>
+    <input id="chave" type="text" value="malu.carvalhobastos@gmail.com" readonly>
+    <button id="copiar" type="button" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+        <path d="M6 16H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+      Copiar chave Pix
+    </button>
+    <p id="status" role="status"></p>
+    <img src="pix_da_malu_doacao.png" width="900" height="1410" alt="Cartaz com QR Code para doar via Pix. Sua doação ajuda cobrir custos na produção dos chaveiros doados por mim. Eu me comprometo produzir e na doação de 1 chaveiro por mês.">
+  </main>
+  <style>[hidden] { display: none; }</style>
+  <script>
+    const chave = document.getElementById('chave');
+    const botao = document.getElementById('copiar');
+    const statusCopia = document.getElementById('status');
+
+    botao.hidden = false;
+    botao.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(chave.value);
+        statusCopia.textContent = 'Chave Pix copiada.';
+      } catch {
+        chave.focus();
+        chave.select();
+        statusCopia.textContent = 'Copie a chave selecionada ou toque e segure no campo para copiar.';
+      }
+    });
+  </script>
+</body>
+</html>
